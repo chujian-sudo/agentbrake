@@ -51,19 +51,25 @@ stellar contract build            # build the wasm
 
 - [x] Soroban vault contract + unit tests (7 tests: happy path + receipt,
       all four rejections, refund-on-close, invalid config)
-- [ ] Testnet deployment — build is ready, deploy script is ready, waiting
-      on a network-approval card in the dev environment (see
-      `DEPLOYMENT.md` for the exact status; nothing is on-chain yet)
+- [x] Testnet deployment (2026-12-16) — contract
+      `CBNCGK7HJFIYBNYNW42FN3JSV74VV3ZZXCCHFKADS46AOUPYJTYULKLT` on Stellar
+      testnet; upload/create tx hashes and explorer link in `DEPLOYMENT.md`
 - [x] MCP server (`mcp/agentbrake_mcp.py`, stdlib-only stdio):
       `create_task_budget`, `pay_invoice`, `get_budget`, `close_budget`.
       Dry-run by default (validates + shows the exact contract call);
       live testnet submission once `AGENTBRAKE_CONTRACT_ID` and
       `AGENTBRAKE_SECRET` are set and `stellar-sdk` is installed.
-      Protocol + validation tested locally; live path awaits deployment.
+      Protocol + validation tested locally; contract is deployed and the
+      live demo has run end to end on testnet (tx hashes in
+      `DEPLOYMENT.md`).
 - [x] One-command dry-run demo (`scripts/demo_dry_run.py`): create budget →
       in-budget payment → invalid payment rejected before any tx → read
       back → close, driven through the MCP server exactly as an agent would
-- [ ] Same demo live on testnet once deployment lands
+- [x] Same demo live on testnet against the deployed contract —
+      `scripts/demo_live.py` ran 2026-12-17: escrowed 10 testnet XLM,
+      paid a friendbot-funded vendor 0.4 XLM, over-cap 2 XLM payment
+      rejected by the contract, closed and refunded 9.6 XLM; every tx
+      hash is recorded in `DEPLOYMENT.md`
 
 ## Layout
 
@@ -71,5 +77,6 @@ stellar contract build            # build the wasm
 contracts/agentbrake/   Soroban vault contract (Rust)
 mcp/agentbrake_mcp.py   MCP server exposing the vault to agents
 scripts/demo_dry_run.py one-command dry-run demo through the MCP server
+scripts/demo_live.py    same demo live on testnet (needs stellar-sdk)
 DEPLOYMENT.md           testnet contract ID / tx hashes / how to verify
 ```
